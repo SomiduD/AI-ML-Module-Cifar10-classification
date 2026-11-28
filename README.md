@@ -14,9 +14,9 @@ python -m ipykernel install --user --name pusl3123 --display-name "PUSL3123 (CUD
 | Notebook | Owner |
 |---|---|
 | Exercise1_MLP.ipynb | Somidu |
-| Exercise2_CNN.ipynb | Member A |
-| Exercise3_Regularisation.ipynb | Somidu |
-| Exercise4_Width_Depth.ipynb | Member B |
+| Exercise2_CNN.ipynb | Amadi,Kaveesha, Nikil |
+| Exercise3_Regularisation.ipynb | Somidu & Amadi |
+| Exercise4_Width_Depth.ipynb | Somidu, Amadi, Kaveesha & Nikil |
 
 ## Experiment contract (do not change)
 - Split: 45,000 train / 5,000 val (stratified, random_state=42) from the official train set. The 10,000 test images are used ONLY for final evaluation, never for tuning or checkpoint selection.
