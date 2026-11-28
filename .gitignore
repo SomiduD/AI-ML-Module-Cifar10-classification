@@ -1,0 +1,8 @@
+.venv/
+.venv_test/
+data/
+__pycache__/
+.ipynb_checkpoints/
+*.pt
+*.pth
+.vscode/
