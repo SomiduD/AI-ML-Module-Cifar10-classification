@@ -1,32 +1,23 @@
-# PUSL3123 Assessment 1 - CIFAR-10 MLP/CNN Experiments
+# PUSL3123 Assessment 1 - CIFAR-10: MLP, CNN, regularisation, width/depth
 
-## Setup
-```
-python -m venv .venv
-.venv\Scripts\activate.bat
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-pip install -r requirements.txt
-python -m ipykernel install --user --name pusl3123 --display-name "PUSL3123 (CUDA)"
-```
-(No NVIDIA GPU: install torch/torchvision without --index-url; training will be slower.)
+## Notebooks (run in this order, same folder / same Google Drive folder)
+| Notebook | Creates | Needs |
+|---|---|---|
+| `Exercise1_MLP.ipynb` | `splits.json`, `results/ex1`, `models/ex1`, `figures/ex1` | - |
+| `Exercise2_CNN.ipynb` | `results/ex2`, `models/ex2`, `figures/ex2` | Exercise 1 (MLP runs + splits) |
+| `Exercise3_Regularisation.ipynb` | `results/ex3`, `models/ex3`, `figures/ex3` | Exercises 1-2 (baseline CNN runs) |
+| `Exercise4_Width_Depth.ipynb` | `results/ex4`, `models/ex4`, `figures/ex4` | Exercise 1 (splits); Exercise 2 optional (reference) |
 
-## Notebooks
-| Notebook | Owner |
-|---|---|
-| Exercise1_MLP.ipynb | Somidu |
-| Exercise2_CNN.ipynb | Amadi,Kaveesha, Nikil |
-| Exercise3_Regularisation.ipynb | Somidu & Amadi |
-| Exercise4_Width_Depth.ipynb | Somidu, Amadi, Kaveesha & Nikil |
+## How to run
+* **Colab:** put the notebooks in the Drive folder `Assignment 1`, open each in Colab, Runtime > T4 GPU > Run all.
+  The first cell mounts Drive; `data/`, `splits.json`, `results/`, `models/`, `figures/` are stored there.
+* **Local:** set `USE_DRIVE = False` in the first cell (files go to the current folder), `pip install -r requirements.txt`.
+* Finished runs are saved; re-running a notebook loads them instead of re-training (set `force=True` in `run_or_load` to retrain).
 
-## Experiment contract (do not change)
-- Split: 45,000 train / 5,000 val (stratified, random_state=42) from the official train set. The 10,000 test images are used ONLY for final evaluation, never for tuning or checkpoint selection.
-- Preprocessing: ToTensor + Normalize, mean (0.4914, 0.4822, 0.4465), std (0.2470, 0.2435, 0.2616)
-- Training: CrossEntropyLoss, Adam lr=1e-3, batch 128, 30 epochs, keep the best-val-loss checkpoint
-- Seeds: 0, 1, 2 for every experiment; report mean +/- std
-- Train accuracy is measured in eval mode on the clean (non-augmented) training set
-- MLP: 3072-512-256-10, ReLU
-- Baseline CNN: Conv(3,32,3,pad1)-ReLU-MaxPool2 -> Conv(32,64,3,pad1)-ReLU-MaxPool2 -> Flatten -> Linear(4096,10)
-- Save each run to results/exN/<name>_seed<k>.json with: train/val loss and accuracy histories, final train/val/test accuracy, n_params, train_time_s
-
-## Git workflow
-One branch per exercise (ex2-cnn, ex4-width-depth). Edit only your own notebook and your results/exN folder. Open a Pull Request into main.
+## Experiment contract (identical in all notebooks)
+* Split: 45,000 train / 5,000 validation (500 per class, seed 42, stored in `splits.json`) from the official training set;
+  the 10,000 test images are used only for the final evaluation.
+* Normalisation: per-channel mean/std of the 45,000 training images.
+* Training: cross-entropy, SGD lr 0.01 momentum 0.9, exponential LR decay 0.95, batch 128, max 40 epochs,
+  early stopping (patience 5) on validation loss with best weights restored, Xavier initialisation.
+* Seeds 42, 43, 44; results reported as mean +/- std.
